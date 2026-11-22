@@ -1,12 +1,9 @@
 ﻿using GameOfLife.Core.Services;
-
 namespace GameOfLife.Tests.Core;
-
 [TestFixture]
 public class GameEngineTests
 {
     private GameEngine _gameEngine = null!;
-
     [SetUp]
     public void SetUp()
     {
@@ -31,14 +28,12 @@ public class GameEngineTests
     [TestCase(false, 6, false)]
     [TestCase(false, 7, false)]
     [TestCase(false, 8, false)]
-    public void CalculateNextCellState_ShouldFollowConwaysRules(bool isAlive,int liveNeighbors,bool expected)
+    public void CalculateNextCellState_ShouldFollowConwaysRules(bool isAlive, int liveNeighbors, bool expected)
     {
         // Arrange
         // the current cell state and its live neighbour count are provided as parameters to the test case
-
         // Act
-        bool result = _gameEngine.CalculateNextCellState(isAlive,liveNeighbors);
-
+        bool result = _gameEngine.CalculateNextCellState(isAlive, liveNeighbors);
         // Assert
         Assert.That(result, Is.EqualTo(expected));
     }

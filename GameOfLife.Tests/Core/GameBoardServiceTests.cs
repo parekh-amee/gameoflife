@@ -1,19 +1,15 @@
 ﻿using GameOfLife.Core.Models;
 using GameOfLife.Core.Services;
-
 namespace GameOfLife.Tests.Core;
-
 [TestFixture]
 public class GameBoardServiceTests
 {
     private GameBoardService _boardService = null!;
-
     [SetUp]
     public void SetUp()
     {
         _boardService = new GameBoardService();
     }
-
     [Test]
     public void CountLiveCells_WhenBoardIsEmpty_ShouldReturnZero()
     {
@@ -24,14 +20,11 @@ public class GameBoardServiceTests
             Columns = 0,
             Cells = new bool[0, 0]
         };
-
         // Act
         int result = _boardService.CountLiveCells(board);
-
         // Assert
         Assert.That(result, Is.EqualTo(0));
     }
-
     [Test]
     public void CountLiveCells_WhenAllCellsAreDead_ShouldReturnZero()
     {
@@ -42,14 +35,11 @@ public class GameBoardServiceTests
             Columns = 2,
             Cells = new bool[2, 2]
         };
-
         // Act
         int result = _boardService.CountLiveCells(board);
-
         // Assert
         Assert.That(result, Is.EqualTo(0));
     }
-
     [Test]
     public void CountLiveCells_WhenAllCellsAreAlive_ShouldReturnTotalCellCount()
     {
@@ -64,14 +54,11 @@ public class GameBoardServiceTests
                 { true, true, true }
             }
         };
-
         // Act
         int result = _boardService.CountLiveCells(board);
-
         // Assert
         Assert.That(result, Is.EqualTo(6));
     }
-
     [Test]
     public void CountLiveCells_WhenBoardHasMixedCells_ShouldReturnLiveCellCount()
     {
@@ -86,14 +73,11 @@ public class GameBoardServiceTests
                 { false, true, false }
             }
         };
-
         // Act
         int result = _boardService.CountLiveCells(board);
-
         // Assert
         Assert.That(result, Is.EqualTo(3));
     }
-
     [Test]
     public void CountLiveNeighbors_WhenAllSurroundingCellsAreAlive_ShouldReturnEight()
     {
@@ -109,14 +93,11 @@ public class GameBoardServiceTests
                 { true, true, true }
             }
         };
-
         // Act
         int result = _boardService.CountLiveNeighbors(board, 1, 1);
-
         // Assert
         Assert.That(result, Is.EqualTo(8));
     }
-
     [Test]
     public void CountLiveNeighbors_WhenCellIsAtEdge_ShouldCountOnlyValidNeighbors()
     {
@@ -132,14 +113,11 @@ public class GameBoardServiceTests
                 { false, false, false }
             }
         };
-
         // Act
         int result = _boardService.CountLiveNeighbors(board, 0, 1);
-
         // Assert
         Assert.That(result, Is.EqualTo(4));
     }
-
     [Test]
     public void CountLiveNeighbors_WhenOnlyCurrentCellIsAlive_ShouldReturnZero()
     {
@@ -155,14 +133,11 @@ public class GameBoardServiceTests
                 { false, false, false }
             }
         };
-
         // Act
         int result = _boardService.CountLiveNeighbors(board, 1, 1);
-
         // Assert
         Assert.That(result, Is.EqualTo(0));
     }
-
     [Test]
     public void CountLiveNeighbors_WhenCellIsAtCornerAndAllValidNeighborsAreAlive_ShouldReturnThree()
     {
@@ -177,10 +152,8 @@ public class GameBoardServiceTests
                 { true, true }
             }
         };
-
         // Act
         int result = _boardService.CountLiveNeighbors(board, 0, 0);
-
         // Assert
         Assert.That(result, Is.EqualTo(3));
     }
