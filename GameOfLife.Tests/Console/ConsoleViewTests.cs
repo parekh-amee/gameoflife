@@ -1,9 +1,11 @@
-﻿using GameOfLife.ConsoleApp.Configuration;
+using GameOfLife.ConsoleApp.Configuration;
 using GameOfLife.ConsoleApp.Views;
 using GameOfLife.Core.Constants;
 using GameOfLife.Core.Models;
 using GameOfLife.Core.Services;
+using GameOfLife.Tests.Fakes;
 namespace GameOfLife.Tests.ConsoleTests;
+
 [TestFixture]
 public class ConsoleViewTests
 {
@@ -243,5 +245,50 @@ settings);
         view.DisplayMessage(message);
         // Assert
         Assert.That(_output.ToString(), Is.EqualTo(message + Environment.NewLine));
+    }
+    [Test]
+    public void HasKeyAvailable_WhenKeyIsAvailable_ShouldReturnTrue()
+    {
+        // Arrange
+        FakeConsoleTerminal terminal = new()
+        {
+            KeyAvailable = true
+        };
+        ConsoleView view = new(
+            new GameBoardService(),
+            terminal: terminal);
+        // Act
+        bool result = view.HasKeyAvailable();
+        // Assert
+        Assert.That(result, Is.True);
+    }
+    [Test]
+    public void ReadKey_ShouldReturnPressedKey()
+    {
+        // Arrange
+        FakeConsoleTerminal terminal = new()
+        {
+            Key = ConsoleKey.Spacebar
+        };
+        ConsoleView view = new(
+            new GameBoardService(),
+            terminal: terminal);
+        // Act
+        ConsoleKey result = view.ReadKey();
+        // Assert
+        Assert.That(result, Is.EqualTo(ConsoleKey.Spacebar));
+    }
+    [Test]
+    public void ClearScreen_ShouldClearTerminal()
+    {
+        // Arrange
+        FakeConsoleTerminal terminal = new();
+        ConsoleView view = new(
+            new GameBoardService(),
+            terminal: terminal);
+        // Act
+        view.ClearScreen();
+        // Assert
+        Assert.That(terminal.ScreenCleared, Is.True);
     }
 }

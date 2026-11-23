@@ -1,4 +1,4 @@
-﻿using GameOfLife.ConsoleApp.Configuration;
+using GameOfLife.ConsoleApp.Configuration;
 using GameOfLife.ConsoleApp.Views;
 using GameOfLife.Core.Constants;
 using GameOfLife.Core.Models;
@@ -28,25 +28,17 @@ public class GameController
         {
             return;
         }
-        _view.SetCursorVisible(false);
-        try
+        while (true)
         {
-            while (true)
+            _view.ClearScreen();
+            _view.DisplayBoard(board, generation, _settings);
+            Thread.Sleep(_settings.UpdateIntervalMilliseconds);
+            if (ProcessAvailableInput(board, generation))
             {
-                _view.ClearScreen();
-                _view.DisplayBoard(board, generation, _settings);
-                Thread.Sleep(_settings.UpdateIntervalMilliseconds);
-                if (ProcessAvailableInput(board, generation))
-                {
-                    break;
-                }
-                board = _simulation.CreateNextGeneration(board);
-                generation++;
+                break;
             }
-        }
-        finally
-        {
-            _view.SetCursorVisible(true);
+            board = _simulation.CreateNextGeneration(board);
+            generation++;
         }
         _view.DisplayMessage(GameTexts.Stopped);
     }

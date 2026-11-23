@@ -1,4 +1,4 @@
-﻿using GameOfLife.Core.Models;
+using GameOfLife.Core.Models;
 namespace GameOfLife.Core.Services;
 // Performs calculations on game board data.
 public class GameBoardService

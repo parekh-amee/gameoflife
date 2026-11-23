@@ -1,4 +1,4 @@
-﻿using GameOfLife.Core.Constants;
+using GameOfLife.Core.Constants;
 using GameOfLife.Core.Models;
 namespace GameOfLife.Core.Services;
 // Creates empty, random or restored game boards.

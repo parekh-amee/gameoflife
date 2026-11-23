@@ -1,4 +1,4 @@
-﻿using GameOfLife.ConsoleApp.Configuration;
+using GameOfLife.ConsoleApp.Configuration;
 using GameOfLife.ConsoleApp.Controllers;
 using GameOfLife.ConsoleApp.Views;
 using GameOfLife.Core.Services;

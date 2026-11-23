@@ -1,7 +1,8 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using GameOfLife.Core.Models;
 using GameOfLife.Infrastructure;
 namespace GameOfLife.Tests.Infrastructure;
+
 [TestFixture]
 public class GameStateStorageTests
 {

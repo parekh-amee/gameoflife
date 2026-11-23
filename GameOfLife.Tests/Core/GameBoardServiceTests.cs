@@ -1,6 +1,7 @@
-﻿using GameOfLife.Core.Models;
+using GameOfLife.Core.Models;
 using GameOfLife.Core.Services;
 namespace GameOfLife.Tests.Core;
+
 [TestFixture]
 public class GameBoardServiceTests
 {

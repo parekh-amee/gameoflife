@@ -1,20 +1,25 @@
-﻿using System.Text;
+using System.Text;
 using GameOfLife.ConsoleApp.Configuration;
 using GameOfLife.Core.Constants;
 using GameOfLife.Core.Models;
 using GameOfLife.Core.Services;
+using GameOfLife.Console.Interfaces;
+using GameOfLife.Console;
 namespace GameOfLife.ConsoleApp.Views;
+
 // Responsible for console input and output.
 public class ConsoleView
 {
     private readonly GameBoardService _boardService;
     private readonly TextReader _input;
     private readonly TextWriter _output;
-    public ConsoleView(GameBoardService boardService, TextReader? input = null, TextWriter? output = null)
+    private readonly IConsoleTerminal _terminal;
+    public ConsoleView(GameBoardService boardService, TextReader? input = null, TextWriter? output = null, IConsoleTerminal? terminal = null)
     {
         _boardService = boardService;
-        _input = input ?? Console.In;
-        _output = output ?? Console.Out;
+        _input = input ?? global::System.Console.In;
+        _output = output ?? global::System.Console.Out;
+        _terminal = terminal ?? new ConsoleTerminal();
     }
     public void DisplayMenu(GameSettings settings)
     {
@@ -76,12 +81,10 @@ public class ConsoleView
     {
         _output.WriteLine(message);
     }
-    public bool HasKeyAvailable() => Console.KeyAvailable;
-    public ConsoleKey ReadKey() => Console.ReadKey(intercept: true).Key;
+    public bool HasKeyAvailable() => _terminal.HasKeyAvailable();
+    public ConsoleKey ReadKey() => _terminal.ReadKey();
     public void ClearScreen()
     {
-        Console.Clear();
-        Console.SetCursorPosition(0, 0);
+        _terminal.ClearScreen();
     }
-    public void SetCursorVisible(bool visible) => Console.CursorVisible = visible;
 }

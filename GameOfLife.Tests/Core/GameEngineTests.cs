@@ -1,5 +1,6 @@
-﻿using GameOfLife.Core.Services;
+using GameOfLife.Core.Services;
 namespace GameOfLife.Tests.Core;
+
 [TestFixture]
 public class GameEngineTests
 {

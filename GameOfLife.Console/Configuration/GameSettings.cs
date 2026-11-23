@@ -1,4 +1,4 @@
-﻿namespace GameOfLife.ConsoleApp.Configuration;
+namespace GameOfLife.ConsoleApp.Configuration;
 // Holds configurable values. It does not contain game logic.
 public class GameSettings
 {

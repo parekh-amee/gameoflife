@@ -1,4 +1,4 @@
-﻿using GameOfLife.Core.Models;
+using GameOfLife.Core.Models;
 namespace GameOfLife.Core.Services;
 // Builds a complete next generation using board calculations and Conway's rules.
 public class GameSimulationService

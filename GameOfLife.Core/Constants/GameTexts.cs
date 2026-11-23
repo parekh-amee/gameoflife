@@ -1,4 +1,4 @@
-﻿namespace GameOfLife.Core.Constants;
+namespace GameOfLife.Core.Constants;
 // Contains all application text constants.
 public static class GameTexts
 {
